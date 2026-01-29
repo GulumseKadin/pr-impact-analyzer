@@ -1,0 +1,20 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="64" cy="64" r="60" fill="#0066CC" opacity="0.1"/>
+  
+  <!-- Main Circle -->
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#0066CC" stroke-width="4"/>
+  
+  <!-- Inner Circles (Ripple Effect) -->
+  <circle cx="64" cy="64" r="35" fill="none" stroke="#8B5CF6" stroke-width="3" opacity="0.7"/>
+  <circle cx="64" cy="64" r="20" fill="none" stroke="#10B981" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Center Icon (Code Brackets) -->
+  <text x="64" y="80" font-family="monospace" font-size="48" fill="#0066CC" text-anchor="middle" font-weight="bold">&lt;/&gt;</text>
+  
+  <!-- Connection Lines -->
+  <line x1="64" y1="14" x2="64" y2="30" stroke="#0066CC" stroke-width="2" opacity="0.5"/>
+  <line x1="64" y1="98" x2="64" y2="114" stroke="#0066CC" stroke-width="2" opacity="0.5"/>
+  <line x1="14" y1="64" x2="30" y2="64" stroke="#8B5CF6" stroke-width="2" opacity="0.5"/>
+  <line x1="98" y1="64" x2="114" y2="64" stroke="#10B981" stroke-width="2" opacity="0.5"/>
+</svg>

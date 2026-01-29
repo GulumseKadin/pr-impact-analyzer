@@ -1,0 +1,246 @@
+{
+  "name": "pr-impact-analyzer",
+  "displayName": "PR Impact Analyzer",
+  "description": "Advanced code impact analysis with AI insights, security scanning, and performance metrics",
+  "version": "1.0.0",
+  "publisher": "your-company",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:prImpact.analyzeChanges",
+    "onCommand:prImpact.analyzeCurrentFile",
+    "onCommand:prImpact.showGraph",
+    "onCommand:prImpact.refresh",
+    "onCommand:prImpact.predictImpact",
+    "onCommand:prImpact.detectDuplication",
+    "onCommand:prImpact.show3DGraph",
+    "onView:prImpact.summary",
+    "onView:prImpact.files",
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:csharp"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "prImpact.analyzeChanges",
+        "title": "PR Impact: Analyze Git Changes"
+      },
+      {
+        "command": "prImpact.analyzeCurrentFile",
+        "title": "PR Impact: Analyze Current File"
+      },
+      {
+        "command": "prImpact.showGraph",
+        "title": "PR Impact: Show Dependency Graph"
+      },
+      {
+        "command": "prImpact.refresh",
+        "title": "PR Impact: Refresh"
+      },
+      {
+        "command": "prImpact.analyzeHotspots",
+        "title": "PR Impact: Analyze File Hotspots"
+      },
+      {
+        "command": "prImpact.postToGitHub",
+        "title": "PR Impact: Post Analysis to GitHub PR"
+      },
+      {
+        "command": "prImpact.setupGitHub",
+        "title": "PR Impact: Setup GitHub Integration"
+      },
+      {
+        "command": "prImpact.showDashboard",
+        "title": "PR Impact: Show Metrics Dashboard"
+      },
+      {
+        "command": "prImpact.analyzeHistory",
+        "title": "PR Impact: Analyze Historical Patterns"
+      },
+      {
+        "command": "prImpact.securityScan",
+        "title": "PR Impact: Security Scan"
+      },
+      {
+        "command": "prImpact.performanceCheck",
+        "title": "PR Impact: Performance Analysis"
+      },
+      {
+        "command": "prImpact.predictImpact",
+        "title": "PR Impact: Predict Impact (Before You Code)"
+      },
+      {
+        "command": "prImpact.detectDuplication",
+        "title": "PR Impact: Detect Code Duplication"
+      },
+      {
+        "command": "prImpact.show3DGraph",
+        "title": "PR Impact: 3D Dependency Visualizer"
+      },
+      {
+        "command": "prImpact.healthMonitor",
+        "title": "PR Impact: Code Health Monitor"
+      },
+      {
+        "command": "prImpact.toggleCodeLens",
+        "title": "PR Impact: Toggle Live Code Lens"
+      },
+      {
+        "command": "prImpact.showSettings",
+        "title": "PR Impact: Workspace Settings"
+      },
+      {
+        "command": "prImpact.exportSecurityPDF",
+        "title": "PR Impact: Export Security Report (PDF)"
+      },
+      {
+        "command": "prImpact.exportPerformancePDF",
+        "title": "PR Impact: Export Performance Report (PDF)"
+      },
+      {
+        "command": "prImpact.exportFullPDF",
+        "title": "PR Impact: Export Full Analysis Report (PDF)"
+      },
+      {
+        "command": "prImpact.analyzeFonts",
+        "title": "PR Impact: Analyze Project Fonts"
+      },
+      {
+        "command": "prImpact.analyzeLicenses",
+        "title": "PR Impact: Analyze Package Licenses"
+      },
+      {
+        "command": "prImpact.analyzeBundleSize",
+        "title": "PR Impact: Analyze Bundle Size"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pr-impact",
+          "title": "PR Impact",
+          "icon": "$(symbol-misc)"
+        }
+      ]
+    },
+    "views": {
+      "pr-impact": [
+        {
+          "id": "prImpact.summary",
+          "name": "Impact Summary"
+        },
+        {
+          "id": "prImpact.changedFiles",
+          "name": "Changed Files"
+        },
+        {
+          "id": "prImpact.files",
+          "name": "Affected Files"
+        },
+        {
+          "id": "prImpact.hotspots",
+          "name": "File Hotspots"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "prImpact.analyzeChanges",
+          "when": "view == prImpact.summary",
+          "group": "navigation"
+        },
+        {
+          "command": "prImpact.refresh",
+          "when": "view == prImpact.summary",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "prImpact.analyzeCurrentFile",
+          "when": "editorTextFocus",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "prImpact.analyzeChanges"
+        },
+        {
+          "command": "prImpact.analyzeCurrentFile"
+        },
+        {
+          "command": "prImpact.showGraph"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PR Impact Analyzer",
+      "properties": {
+        "prImpact.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/build/**"
+          ],
+          "description": "File patterns to exclude from analysis"
+        },
+        "prImpact.riskThresholds": {
+          "type": "object",
+          "default": {
+            "low": 5,
+            "medium": 15
+          },
+          "description": "Affected file count thresholds for risk levels"
+        },
+        "prImpact.autoAnalyzeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically analyze when file is saved"
+        },
+        "prImpact.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notification messages"
+        },
+        "prImpact.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub Personal Access Token for PR integration"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^2.22.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "pdfkit": "^0.17.2",
+    "simple-git": "^3.21.0"
+  }
+}

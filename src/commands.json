@@ -1,0 +1,14 @@
+[
+  {
+    "command": "prImpact.aiReview",
+    "title": "PR Impact: AI Code Review (Claude)"
+  },
+  {
+    "command": "prImpact.heatMap",
+    "title": "PR Impact: Show Code Complexity Heat Map"
+  },
+  {
+    "command": "prImpact.riskPredictor",
+    "title": "PR Impact: Risk Prediction (AI)"
+  }
+]
